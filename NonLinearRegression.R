@@ -13,14 +13,6 @@ summary(gamma.model)
 AIC(mlr.reduce, gamma.model)
 BIC(mlr.reduce, gamma.model)
 
-#Compare in-sample RMSE on happiness-score scale
-sqrt(mean(residuals(mlr.reduce)^2))
-
-sqrt(mean(
-  (newhappiness.clean$score -
-     predict(gamma.model, type = "response"))^2
-))
-
 #Gamma GLM Pearson residuals vs fitted values
 plot(fitted(gamma.model),
      residuals(gamma.model, type = "pearson"),
